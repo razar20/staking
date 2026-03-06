@@ -44,6 +44,9 @@ export const FACTORY_CONTRACTS: ChildContracts = {
   [sepolia.id]: {
     address: '0x8cCaaA26014285dAF6cDeF0e6a51C15198E5936c',
   },
+  [shibarium.id]: {
+    address: '0x8cCaaA26014285dAF6cDeF0e6a51C15198E5936c',
+  },
 };
 
 // Default child contracts per chains
