@@ -2,7 +2,7 @@ import { getDefaultConfig } from '@rainbow-me/rainbowkit';
 import {
   injectedWallet,
   metaMaskWallet,
-  trustWallet,
+  tronLinkWallet,
   coinbaseWallet,
   rainbowWallet,
   walletConnectWallet
