@@ -3,9 +3,11 @@ import {
   injectedWallet,
   metaMaskWallet,
   tronLinkWallet,
+  keplrWallet,
   coinbaseWallet,
   rainbowWallet,
-  walletConnectWallet
+  walletConnectWallet,
+  trustWallet
 } from '@rainbow-me/rainbowkit/wallets';
 import { http, fallback } from 'wagmi';
 import { mainnet, sepolia, base, shibarium, supportedChains } from './chains';
@@ -19,9 +21,11 @@ const appUrl = import.meta.env.VITE_APP_URL || 'http://localhost:5173';
 if (!walletConnectProjectId) {
   throw new Error("The WalletConnect Project ID is not set.");
 }
+
 if (!alchemyKey) {
   throw new Error("The Alchemy API Key is not set.");
 }
+
 if (!infuraKey) {
   console.warn("The Infura API Key is not set. Performance may be degraded.");
 }
@@ -34,6 +38,7 @@ export const wagmiConfig = getDefaultConfig({
   appIcon: `${appUrl}/assets/logos/log-favicon.svg`,
   projectId: walletConnectProjectId,
   chains: supportedChains,
+
   wallets: [
     {
       groupName: 'Popular',
@@ -43,24 +48,31 @@ export const wagmiConfig = getDefaultConfig({
         metaMaskWallet,
         coinbaseWallet,
         trustWallet,
-        rainbowWallet
+        rainbowWallet,
+        tronLinkWallet,
+        keplrWallet
       ],
     },
   ],
+
   ssr: false,
+
   transports: {
     [mainnet.id]: fallback([
       http(`https://eth-mainnet.g.alchemy.com/v2/${alchemyKey}`),
       ...(infuraKey ? [http(`https://mainnet.infura.io/v3/${infuraKey}`)] : []),
     ]),
+
     [sepolia.id]: fallback([
       http(`https://eth-sepolia.g.alchemy.com/v2/${alchemyKey}`),
       ...(infuraKey ? [http(`https://sepolia.infura.io/v3/${infuraKey}`)] : []),
     ]),
+
     [base.id]: fallback([
       http(`https://base-mainnet.g.alchemy.com/v2/${alchemyKey}`),
       ...(infuraKey ? [http(`https://base-mainnet.infura.io/v3/${infuraKey}`)] : []),
     ]),
+
     [shibarium.id]: http('https://rpc.shibarium.shib.io'),
   }
 });

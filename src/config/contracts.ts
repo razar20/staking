@@ -44,6 +44,9 @@ export const FACTORY_CONTRACTS: ChildContracts = {
   [sepolia.id]: {
     address: '0x8cCaaA26014285dAF6cDeF0e6a51C15198E5936c',
   },
+  [base.id]: {
+    address: '0x8cCaaA26014285dAF6cDeF0e6a51C15198E5936c',
+  },
   [shibarium.id]: {
     address: '0x8cCaaA26014285dAF6cDeF0e6a51C15198E5936c',
   },
@@ -52,11 +55,11 @@ export const FACTORY_CONTRACTS: ChildContracts = {
 // Default child contracts per chains
 export const DEFAULT_DISPLAY_CHILD_CONTRACT: { [chainId: number]: ChildContractPlaceholder | undefined } = {
   [mainnet.id]: {
-    address: '0xB1511DfE756342CA14a858B4896983095fEc1B51', 
+    address: '0xB1511DfE756342CA14a858B4896983095fEc1B51',
     abi: childContractABI,
   },
   [sepolia.id]: {
-    address: '0x4a889E3B1feebeABDe205097a87bF9f6FBe51D1B', 
+    address: '0x4a889E3B1feebeABDe205097a87bF9f6FBe51D1B',
     abi: childContractABI,
   }
 };
